@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus Objetivos Futuros</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & BASE ─────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg:        #0d0f14;
+  --surface:   #13161e;
+  --card:      #181c26;
+  --card2:     #1c2030;
+  --border:    #252a38;
+  --border2:   #2e3448;
+  --accent:    #00d4a8;
+  --accent-gl: rgba(0,212,168,.12);
+  --amber:     #f5a623;
+  --amber-gl:  rgba(245,166,35,.12);
+  --blue:      #4f8ef7;
+  --text:      #dce4f5;
+  --muted:     #4e576e;
+  --muted2:    #6b7591;
+  --danger:    #ff5c5c;
+  --mono:      'Space Mono', monospace;
+  --sans:      'Sora', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px 80px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* grid lines background */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,168,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,168,.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events:none;
+}
+
+/* ambient glows */
+.glow { position:fixed; border-radius:50%; filter:blur(140px); pointer-events:none; z-index:0; }
+.glow-a { width:500px; height:500px; background:rgba(0,212,168,.06); top:-180px; left:-180px; }
+.glow-b { width:400px; height:400px; background:rgba(79,142,247,.05); bottom:-100px; right:-120px; }
+
+.page { position:relative; z-index:1; width:100%; max-width:860px; }
+
+/* ─── HEADER ───────────────────────────────────────── */
+.header {
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.header-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family: var(--mono);
+  font-size:10px; letter-spacing:2.5px; text-transform:uppercase;
+  color: var(--accent);
+  border:1px solid rgba(0,212,168,.25);
+  background: rgba(0,212,168,.06);
+  padding:5px 14px; border-radius:2px;
+  margin-bottom:18px;
+}
+
+.header h1 {
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.header h1 em {
+  font-style:normal;
+  color: var(--accent);
+}
+
+.header p {
+  color: var(--muted2);
+  font-size: 14px;
+  font-weight: 300;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ─── ADD FORM ─────────────────────────────────────── */
+.add-box {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 26px 28px 22px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.add-box::after {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--accent), var(--blue), var(--amber));
+}
+
+.add-box-title {
+  font-family: var(--mono);
+  font-size:10px; letter-spacing:2px; text-transform:uppercase;
+  color: var(--muted2);
+  margin-bottom:18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 200px auto;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.field label {
+  display:block;
+  font-family: var(--mono);
+  font-size:10px; letter-spacing:1.5px; text-transform:uppercase;
+  color: var(--muted);
+  margin-bottom:7px;
+}
+
+.field input {
+  width:100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size:13px; font-weight:400;
+  padding:10px 13px;
+  border-radius:8px;
+  outline:none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,212,168,.1);
+}
+
+.field input::placeholder { color: var(--muted); }
+
+.field input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(.4) sepia(1) saturate(4) hue-rotate(130deg);
+  cursor:pointer;
+}
+
+.btn-add {
+  height:40px;
+  background: var(--accent);
+  color:#000;
+  border:none;
+  padding:0 20px;
+  border-radius:8px;
+  font-family: var(--mono);
+  font-size:12px; font-weight:700;
+  letter-spacing:1px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition: transform .15s, box-shadow .2s, background .2s;
+}
+
+.btn-add:hover {
+  transform:translateY(-1px);
+  box-shadow: 0 6px 24px rgba(0,212,168,.3);
+}
+
+.btn-add:disabled {
+  background: var(--border);
+  color: var(--muted);
+  cursor:not-allowed;
+  transform:none; box-shadow:none;
+}
+
+.form-footer {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:14px;
+}
+
+.slots {
+  display:flex; gap:6px; align-items:center;
+}
+
+.slot-label {
+  font-family: var(--mono);
+  font-size:10px; color: var(--muted);
+  letter-spacing:1px; margin-right:4px;
+}
+
+.slot-dot {
+  width:8px; height:8px; border-radius:50%;
+  background: var(--border2);
+  transition: background .3s, transform .3s;
+}
+
+.slot-dot.used { background: var(--accent); transform:scale(1.15); }
+
+.err-msg {
+  font-family: var(--mono);
+  font-size:11px; color: var(--danger);
+  display:none;
+}
+
+.err-msg.show { display:block; }
+
+/* ─── MAIN WIDGET (like screenshot) ───────────────── */
+.widget {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  overflow: hidden;
+  display: none;
+}
+
+.widget.visible { display:block; animation: fadeUp .4s ease; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* TABS */
+.tabs-bar {
+  background: var(--card2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs-bar::-webkit-scrollbar { display:none; }
+
+.tab-btn {
+  position:relative;
+  background:none; border:none;
+  color: var(--muted2);
+  font-family: var(--sans);
+  font-size:13px; font-weight:500;
+  padding:16px 20px 14px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition: color .2s;
+  border-bottom: 3px solid transparent;
+  margin-bottom:-1px;
+}
+
+.tab-btn:hover { color: var(--text); }
+
+.tab-btn.active {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+/* CONTENT */
+.widget-body {
+  padding: 40px 32px 44px;
+  text-align: center;
+  min-height: 220px;
+}
+
+.obj-title {
+  font-size: clamp(18px,3vw,26px);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+
+.obj-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+  display: flex; align-items:center; justify-content:center; gap:6px;
+}
+
+.obj-label::before, .obj-label::after {
+  content:''; display:inline-block;
+  width:30px; height:1px; background: rgba(0,212,168,.4);
+}
+
+/* COUNTER ROW */
+.counter-row {
+  display: inline-flex;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.counter-unit {
+  padding: 18px 22px;
+  border-right: 1px solid var(--border);
+  position:relative;
+}
+
+.counter-unit:last-child { border-right:none; }
+
+.counter-val {
+  font-family: var(--mono);
+  font-size: clamp(28px,5vw,42px);
+  font-weight: 700;
+  line-height: 1;
+  display:block;
+  margin-bottom: 6px;
+  color: var(--text);
+  transition: color .3s;
+  min-width: 2ch;
+}
+
+.counter-val.tick { color: var(--accent); }
+
+.counter-lbl {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  display:block;
+}
+
+.obj-date-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top:8px;
+}
+
+/* EXPIRED / EMPTY */
+.expired-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background: rgba(245,166,35,.1);
+  border: 1px solid rgba(245,166,35,.3);
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+  padding:8px 18px; border-radius:6px;
+  margin-top:8px;
+}
+
+.empty-state {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px; padding:40px 20px;
+  color: var(--muted);
+}
+
+.empty-icon {
+  font-size:36px; opacity:.4;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100%{ transform:scale(1); opacity:.4; }
+  50%{ transform:scale(1.08); opacity:.6; }
+}
+
+.empty-state p {
+  font-family: var(--mono);
+  font-size:12px; letter-spacing:1px; text-transform:uppercase;
+}
+
+/* ─── REMOVE BTN IN TAB ───────────────────────────── */
+.tab-remove {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:16px; height:16px; margin-left:6px;
+  border-radius:50%; background: transparent;
+  border:1px solid transparent;
+  color: var(--muted);
+  font-size:11px; line-height:1;
+  cursor:pointer; vertical-align:middle;
+  transition: background .15s, color .15s, border-color .15s;
+}
+
+.tab-remove:hover {
+  background: rgba(255,92,92,.15);
+  color: var(--danger);
+  border-color: rgba(255,92,92,.4);
+}
+
+/* ─── MATH NOTE ────────────────────────────────────── */
+.math-note {
+  margin-top:28px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding:16px 20px;
+  display:flex; gap:14px; align-items:flex-start;
+  text-align:left;
+}
+
+.math-note-icon {
+  font-size:22px; flex-shrink:0; margin-top:1px;
+}
+
+.math-note h3 {
+  font-family: var(--mono);
+  font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+  color: var(--accent); margin-bottom:6px;
+}
+
+.math-note p {
+  font-size:12px; color: var(--muted2); line-height:1.7;
+  font-family: var(--mono);
+}
+
+.math-note code {
+  background: rgba(0,212,168,.1);
+  color: var(--accent);
+  padding:1px 5px; border-radius:3px;
+  font-family: var(--mono);
+  font-size:11px;
+}
+
+/* ─── FOOTER ───────────────────────────────────────── */
+footer {
+  margin-top:48px;
+  font-family: var(--mono);
+  font-size:10px; letter-spacing:1.5px; text-transform:uppercase;
+  color: var(--muted);
+  text-align:center;
+  opacity:.5;
+}
+
+/* ─── RESPONSIVE ───────────────────────────────────── */
+@media (max-width:600px){
+  .form-row { grid-template-columns:1fr 1fr; }
+  .form-row .field:first-child { grid-column:1/-1; }
+  .counter-unit { padding:12px 14px; }
+  .counter-val { font-size:26px; }
+  .widget-body { padding:28px 16px 32px; }
+  .tabs-bar { padding:0 12px; }
+  .tab-btn { padding:14px 12px; font-size:12px; }
+  .counter-row { gap:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-tag">
+      <span>◈</span> Matemática Aplicada
+    </div>
+    <h1>Meus Objetivos <em>do Ano</em>_</h1>
+    <p>Organize metas com contagem regressiva baseada em cálculo de tempo real — dias, horas, minutos e segundos.</p>
+  </header>
+
+  <!-- FORM -->
+  <div class="add-box">
+    <div class="add-box-title">// Adicionar objetivo</div>
+    <div class="form-row">
+      <div class="field">
+        <label for="inp-obj">Objetivo</label>
+        <input type="text" id="inp-obj" placeholder="Ex: Estudar C#, Fazer ENEM…" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="inp-date">Data limite</label>
+        <input type="date" id="inp-date">
+      </div>
+      <button class="btn-add" id="btn-add" onclick="addObj()">+ ADICIONAR</button>
+    </div>
+    <div class="form-footer">
+      <div class="slots">
+        <span class="slot-label">SLOTS</span>
+        <div class="slot-dot" id="dot0"></div>
+        <div class="slot-dot" id="dot1"></div>
+        <div class="slot-dot" id="dot2"></div>
+        <div class="slot-dot" id="dot3"></div>
+        <div class="slot-dot" id="dot4"></div>
+      </div>
+      <span class="err-msg" id="err-msg">Limite de 5 objetivos atingido.</span>
+    </div>
+  </div>
+
+  <!-- WIDGET -->
+  <div class="widget" id="widget">
+    <div class="tabs-bar" id="tabs-bar"></div>
+    <div class="widget-body" id="widget-body"></div>
+  </div>
+
+  <!-- EMPTY (initial) -->
+  <div class="empty-state" id="empty-state">
+    <div class="empty-icon">🎯</div>
+    <p>Nenhum objetivo ainda</p>
+    <p style="font-size:11px;opacity:.5">Adicione até 5 metas acima</p>
+  </div>
+
+  <!-- MATH NOTE -->
+  <div class="math-note">
+    <div class="math-note-icon">∑</div>
+    <div>
+      <h3>Como o cálculo funciona</h3>
+      <p>
+        O contador usa a diferença entre timestamps:<br>
+        <code>Δt = dataAlvo − dataAtual</code><br>
+        Depois divide: <code>dias = ⌊Δt / 86400000⌋</code>,
+        <code>horas = ⌊(Δt % 86400000) / 3600000⌋</code>,
+        <code>min = ⌊(Δt % 3600000) / 60000⌋</code>,
+        <code>seg = ⌊(Δt % 60000) / 1000⌋</code>
+      </p>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<footer>Objetivos Futuros · Matemática Aplicada · 2025</footer>
+
+<script>
+/* ────────────────────────────────────────────────────
+   STATE
+──────────────────────────────────────────────────── */
+const MAX = 5;
+let objectives = []; // { id, label, date (ms) }
+let activeId   = null;
+let ticker     = null;
+
+const COLORS = ['#00d4a8','#4f8ef7','#f5a623','#a855f7','#ff5c5c'];
+
+/* pre-load today's min date */
+const todayStr = () => {
+  const d = new Date();
+  return d.toISOString().split('T')[0];
+};
+document.getElementById('inp-date').min = todayStr();
+
+/* ────────────────────────────────────────────────────
+   ADD OBJECTIVE
+──────────────────────────────────────────────────── */
+function addObj() {
+  const labelEl = document.getElementById('inp-obj');
+  const dateEl  = document.getElementById('inp-date');
+  const errEl   = document.getElementById('err-msg');
+
+  const label = labelEl.value.trim();
+  const dateStr = dateEl.value;
+
+  if (!label || !dateStr) {
+    shake(labelEl); shake(dateEl);
+    return;
+  }
+
+  if (objectives.length >= MAX) {
+    errEl.classList.add('show');
+    document.getElementById('btn-add').disabled = true;
+    return;
+  }
+
+  const ts = new Date(dateStr + 'T23:59:59').getTime();
+
+  const id = Date.now();
+  objectives.push({ id, label, date: ts });
+
+  labelEl.value = '';
+  dateEl.value  = '';
+  errEl.classList.remove('show');
+
+  render();
+
+  // auto-select new
+  setActive(id);
+}
+
+/* ────────────────────────────────────────────────────
+   REMOVE OBJECTIVE
+──────────────────────────────────────────────────── */
+function removeObj(id) {
+  objectives = objectives.filter(o => o.id !== id);
+  if (activeId === id) {
+    activeId = objectives.length ? objectives[0].id : null;
+  }
+  render();
+  if (activeId) setActive(activeId);
+}
+
+/* ────────────────────────────────────────────────────
+   SET ACTIVE TAB
+──────────────────────────────────────────────────── */
+function setActive(id) {
+  activeId = id;
+  // update tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', +btn.dataset.id === id);
+  });
+  renderBody();
+}
+
+/* ────────────────────────────────────────────────────
+   RENDER EVERYTHING
+──────────────────────────────────────────────────── */
+function render() {
+  const widget = document.getElementById('widget');
+  const empty  = document.getElementById('empty-state');
+  const btnAdd = document.getElementById('btn-add');
+
+  // dots
+  for (let i=0;i<MAX;i++) {
+    const d = document.getElementById('dot'+i);
+    d.classList.toggle('used', i < objectives.length);
+  }
+
+  btnAdd.disabled = objectives.length >= MAX;
+
+  if (!objectives.length) {
+    widget.classList.remove('visible');
+    empty.style.display = 'flex';
+    clearInterval(ticker);
+    ticker = null;
+    return;
+  }
+
+  empty.style.display = 'none';
+  widget.classList.add('visible');
+
+  // build tabs
+  const bar = document.getElementById('tabs-bar');
+  bar.innerHTML = '';
+  objectives.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (o.id === activeId ? ' active':'');
+    btn.dataset.id = o.id;
+    btn.onclick = () => setActive(o.id);
+
+    // color dot
+    const dot = document.createElement('span');
+    dot.style.cssText = `display:inline-block;width:7px;height:7px;border-radius:50%;background:${COLORS[i%COLORS.length]};margin-right:7px;vertical-align:middle;`;
+
+    const txt = document.createTextNode(o.label);
+
+    const rm = document.createElement('button');
+    rm.className = 'tab-remove';
+    rm.innerHTML = '×';
+    rm.title = 'Remover';
+    rm.onclick = (e) => { e.stopPropagation(); removeObj(o.id); };
+
+    btn.appendChild(dot);
+    btn.appendChild(txt);
+    btn.appendChild(rm);
+    bar.appendChild(btn);
+  });
+
+  renderBody();
+
+  // restart ticker
+  clearInterval(ticker);
+  ticker = setInterval(tickBody, 1000);
+}
+
+/* ────────────────────────────────────────────────────
+   RENDER BODY (countdown display)
+──────────────────────────────────────────────────── */
+function renderBody() {
+  if (!activeId) return;
+  const obj = objectives.find(o => o.id === activeId);
+  if (!obj) return;
+
+  const idx   = objectives.indexOf(obj);
+  const color = COLORS[idx % COLORS.length];
+  const body  = document.getElementById('widget-body');
+
+  const now   = Date.now();
+  const diff  = obj.date - now;
+
+  const dateLabel = new Date(obj.date).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+
+  if (diff <= 0) {
+    body.innerHTML = `
+      <div class="obj-title">${escHtml(obj.label)}</div>
+      <div class="obj-label" style="color:${color}">
+        <span></span> Objetivo concluído / Prazo encerrado <span></span>
+      </div>
+      <div class="expired-badge">🏁 Data alcançada: ${dateLabel}</div>
+    `;
+    return;
+  }
+
+  const { dias, horas, minutos, segundos } = calcTime(diff);
+
+  body.innerHTML = `
+    <div class="obj-title">${escHtml(obj.label)}</div>
+    <div class="obj-label" style="color:${color}">
+      <span></span> Tempo para completar o objetivo <span></span>
+    </div>
+    <div class="counter-row" id="counter-row">
+      <div class="counter-unit">
+        <span class="counter-val" id="c-dias">${pad(dias)}</span>
+        <span class="counter-lbl">dias</span>
+      </div>
+      <div class="counter-unit">
+        <span class="counter-val" id="c-horas">${pad(horas)}</span>
+        <span class="counter-lbl">horas</span>
+      </div>
+      <div class="counter-unit">
+        <span class="counter-val" id="c-min">${pad(minutos)}</span>
+        <span class="counter-lbl">minutos</span>
+      </div>
+      <div class="counter-unit">
+        <span class="counter-val" id="c-seg">${pad(segundos)}</span>
+        <span class="counter-lbl">segundos</span>
+      </div>
+    </div>
+    <div class="obj-date-sub">📅 Prazo: ${dateLabel}</div>
+  `;
+}
+
+/* ────────────────────────────────────────────────────
+   TICK (update every second)
+──────────────────────────────────────────────────── */
+let prevSeg = -1;
+
+function tickBody() {
+  if (!activeId) return;
+  const obj  = objectives.find(o => o.id === activeId);
+  if (!obj)   return;
+
+  const diff = obj.date - Date.now();
+
+  if (diff <= 0) { renderBody(); return; }
+
+  const { dias, horas, minutos, segundos } = calcTime(diff);
+
+  const dEl = document.getElementById('c-dias');
+  const hEl = document.getElementById('c-horas');
+  const mEl = document.getElementById('c-min');
+  const sEl = document.getElementById('c-seg');
+
+  if (!sEl) { renderBody(); return; }
+
+  sEl.textContent = pad(segundos);
+  if (segundos !== prevSeg) {
+    flashTick(sEl);
+    prevSeg = segundos;
+  }
+  if (mEl) mEl.textContent = pad(minutos);
+  if (hEl) hEl.textContent = pad(horas);
+  if (dEl) dEl.textContent = pad(dias);
+}
+
+/* ────────────────────────────────────────────────────
+   HELPERS
+──────────────────────────────────────────────────── */
+function calcTime(ms) {
+  const s   = Math.floor(ms / 1000);
+  const dias     = Math.floor(s / 86400);
+  const horas    = Math.floor((s % 86400) / 3600);
+  const minutos  = Math.floor((s % 3600) / 60);
+  const segundos = s % 60;
+  return { dias, horas, minutos, segundos };
+}
+
+function pad(n) { return String(n).padStart(2,'0'); }
+
+function flashTick(el) {
+  el.classList.remove('tick');
+  void el.offsetWidth;
+  el.classList.add('tick');
+  setTimeout(()=> el.classList.remove('tick'), 300);
+}
+
+function shake(el) {
+  el.style.animation = 'none';
+  el.style.outline   = '1px solid #ff5c5c';
+  setTimeout(()=>{ el.style.outline=''; }, 700);
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ────────────────────────────────────────────────────
+   PRE-LOAD DEFAULT OBJECTIVES
+──────────────────────────────────────────────────── */
+function preload() {
+  const defaults = [
+    { label:'Estudar C#',              date:'2025-12-31' },
+    { label:'Criar jogo protótipo C#', date:'2025-10-31' },
+    { label:'Fazer o ENEM',            date:'2025-11-05' },
+    { label:'Prova Paraná Mais',        date:'2025-09-20' },
+    { label:'Vestibular de Inverno',    date:'2025-07-15' },
+  ];
+
+  defaults.forEach(d => {
+    const ts = new Date(d.date + 'T23:59:59').getTime();
+    objectives.push({ id: Date.now() + Math.random(), label: d.label, date: ts });
+  });
+
+  document.getElementById('btn-add').disabled = true;
+  render();
+  if (objectives.length) setActive(objectives[0].id);
+}
+
+preload();
+</script>
+</body>
+</html>
